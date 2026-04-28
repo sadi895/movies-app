@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+  <div class="form-box">
+    <h2 class="page-title">Edit Movie</h2>
+
+    <% if (errors && errors.length > 0) { %>
+      <ul class="errors">
+        <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+      </ul>
+    <% } %>
+
+    <form action="/movies/<%= movie._id %>?_method=PUT" method="POST">
+      <input class="input" type="text" name="name" placeholder="Movie Name" value="<%= movie.name || '' %>" />
+      <input class="input" type="text" name="description" placeholder="Description" value="<%= movie.description || '' %>" />
+      <input class="input" type="number" name="year" placeholder="Year" min="1888" max="<%= new Date().getFullYear() %>" value="<%= movie.year || '' %>" />
+      <input class="input" type="text" name="genres" placeholder="Genre" value="<%= movie.genres || '' %>" />
+      <input class="input" type="number" name="rating" placeholder="Rating (0-10)" step="0.1" min="0" max="10" value="<%= movie.rating || '' %>" />
+      <input class="input" type="text" name="director" placeholder="Director" value="<%= movie.director || '' %>" />
+      <button type="submit" class="btn btn-gold btn-full">Update Movie</button>
+    </form>
+    <a href="/movies" class="btn btn-grey mt">Back to List</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

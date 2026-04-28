@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movies App</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><a href="/">🎬 MoviesApp</a></div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/movies">Movies</a>
+    <% if (!currentUser) { %>
+      <a href="/auth/register">Register</a>
+      <a href="/auth/login">Login</a>
+    <% } else { %>
+      <span class="nav-welcome">Welcome, <%= currentUsername %></span>
+      <a href="/auth/logout" class="nav-logout">Logout</a>
+    <% } %>
+  </div>
+</nav>

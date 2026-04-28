@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+  <div class="form-box form-box--sm">
+    <h2 class="page-title">Register</h2>
+
+    <% if (errors && errors.length > 0) { %>
+      <ul class="errors">
+        <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+      </ul>
+    <% } %>
+
+    <form action="/auth/register" method="POST">
+      <input class="input" type="text" name="username" placeholder="Username" value="<%= old.username || '' %>" autocomplete="username" />
+      <input class="input" type="email" name="email" placeholder="Email" value="<%= old.email || '' %>" autocomplete="email" />
+      <input class="input" type="password" name="password" placeholder="Password" autocomplete="new-password" />
+      <input class="input" type="password" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" />
+      <button type="submit" class="btn btn-gold btn-full">Register</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/auth/login">Login</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+  <h2 class="page-title">Movies List</h2>
+
+  <% if (movies.length === 0) { %>
+    <p class="empty">No movies yet. Add one below!</p>
+  <% } else { %>
+    <div class="grid">
+      <% movies.forEach(m => { %>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title"><%= m.name %></h3>
+            <p class="card-sub"><%= m.year %> &nbsp;|&nbsp; ⭐ <%= m.rating %>/10</p>
+            <p class="card-genre"><%= m.genres %></p>
+          </div>
+          <div class="card-actions">
+            <a href="/movies/<%= m._id %>" class="btn btn-blue btn-sm">View Details</a>
+            <% if (currentUser) { %>
+              <a href="/movies/<%= m._id %>/edit" class="btn btn-orange btn-sm">Edit</a>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <!-- Task 4 & 11: Add movie form only shown to logged-in users -->
+  <% if (currentUser) { %>
+    <div class="form-box">
+      <h3 class="form-title">Add Movie</h3>
+
+      <% if (errors && errors.length > 0) { %>
+        <ul class="errors">
+          <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+        </ul>
+      <% } %>
+
+      <form action="/movies" method="POST">
+        <input class="input" type="text" name="name" placeholder="Movie Name" value="<%= old.name || '' %>" />
+        <input class="input" type="text" name="description" placeholder="Description" value="<%= old.description || '' %>" />
+        <input class="input" type="number" name="year" placeholder="Year (e.g. 2012)" min="1888" max="<%= new Date().getFullYear() %>" value="<%= old.year || '' %>" />
+        <input class="input" type="text" name="genres" placeholder="Genre (e.g. Action)" value="<%= old.genres || '' %>" />
+        <input class="input" type="number" name="rating" placeholder="Rating (0-10)" step="0.1" min="0" max="10" value="<%= old.rating || '' %>" />
+        <input class="input" type="text" name="director" placeholder="Director" value="<%= old.director || '' %>" />
+        <button type="submit" class="btn btn-gold btn-full">Add Movie</button>
+      </form>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

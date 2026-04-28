@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+  <div class="form-box form-box--sm">
+    <h2 class="page-title">Login</h2>
+
+    <% if (errors && errors.length > 0) { %>
+      <ul class="errors">
+        <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+      </ul>
+    <% } %>
+
+    <form action="/auth/login" method="POST">
+      <input class="input" type="email" name="email" placeholder="Email" value="<%= old.email || '' %>" autocomplete="email" />
+      <input class="input" type="password" name="password" placeholder="Password" autocomplete="current-password" />
+      <button type="submit" class="btn btn-gold btn-full">Login</button>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="/auth/register">Register</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
